@@ -1,0 +1,44 @@
+server:
+  http_listen_port: 9080
+  grpc_listen_port: 9095
+
+positions:
+  filename: /var/lib/promtail/positions.yaml
+
+clients:
+  - url: http://localhost:3100/loki/api/v1/push
+
+scrape_configs:
+
+  - job_name: systemlogs
+
+    static_configs:
+      - targets:
+          - localhost
+
+        labels:
+          job: systemlogs
+          host: vm
+          __path__: /var/log/*.log
+
+  - job_name: nginx-access
+
+    static_configs:
+      - targets:
+          - localhost
+
+        labels:
+          job: nginx-access
+          host: vm
+          __path__: /var/log/nginx/access.log
+
+  - job_name: nginx-error
+
+    static_configs:
+      - targets:
+          - localhost
+
+        labels:
+          job: nginx-error
+          host: vm
+          __path__: /var/log/nginx/error.log

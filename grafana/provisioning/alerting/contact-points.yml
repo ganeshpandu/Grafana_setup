@@ -1,0 +1,13 @@
+apiVersion: 1
+
+contactPoints:
+  - orgId: 1
+    name: email-alerts
+
+    receivers:
+      - uid: email-alerts
+
+        type: email
+
+        settings:
+          addresses: ganesh.cheekurthi@techvedika.com
